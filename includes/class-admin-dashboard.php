@@ -36,6 +36,26 @@ class Sandcastles_Performance_Pack_Admin_Dashboard {
 	public function init() {
 		add_action( 'admin_menu', [ $this, 'register_menu' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
+		add_filter(
+			'plugin_action_links_' . plugin_basename( SANDCASTLES_PERFORMANCE_PACK_FILE ),
+			[ $this, 'add_action_links' ]
+		);
+	}
+
+	/**
+	 * Add custom action links on the Plugins list screen.
+	 *
+	 * @param array $links Existing plugin action links.
+	 * @return array
+	 */
+	public function add_action_links( $links ) {
+		$dashboard_link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'tools.php?page=sandcastles-performance-pack' ) ),
+			esc_html__( 'Dashboard', 'sandcastles-performance-pack' )
+		);
+		array_unshift( $links, $dashboard_link );
+		return $links;
 	}
 
 	/**
@@ -87,6 +107,7 @@ class Sandcastles_Performance_Pack_Admin_Dashboard {
 					'activating'     => __( 'Activating...', 'sandcastles-performance-pack' ),
 					'active'         => __( 'Active', 'sandcastles-performance-pack' ),
 					'configure'      => __( 'Configure', 'sandcastles-performance-pack' ),
+					'zeroConfig'     => __( 'Zero Config Required', 'sandcastles-performance-pack' ),
 					'installError'   => __( 'Action failed. Please try again.', 'sandcastles-performance-pack' ),
 					'allActive'      => __( 'All recommended plugins are active!', 'sandcastles-performance-pack' ),
 					'bulkInstalling' => __( 'Installing All Missing Plugins...', 'sandcastles-performance-pack' ),
@@ -211,9 +232,16 @@ class Sandcastles_Performance_Pack_Admin_Dashboard {
 						<div class="spp-card-footer">
 							<div class="spp-card-actions">
 								<?php if ( 'active' === $status ) : ?>
-									<a href="<?php echo esc_url( $plugin['settings_url'] ); ?>" class="button button-secondary spp-btn-configure">
-										<?php esc_html_e( 'Configure', 'sandcastles-performance-pack' ); ?>
-									</a>
+									<?php if ( ! empty( $plugin['settings_url'] ) ) : ?>
+										<a href="<?php echo esc_url( $plugin['settings_url'] ); ?>" class="button button-secondary spp-btn-configure">
+											<?php esc_html_e( 'Configure', 'sandcastles-performance-pack' ); ?>
+										</a>
+									<?php else : ?>
+										<span class="spp-zero-config">
+											<span class="dashicons dashicons-yes"></span>
+											<?php esc_html_e( 'Zero Config Required', 'sandcastles-performance-pack' ); ?>
+										</span>
+									<?php endif; ?>
 								<?php elseif ( 'inactive' === $status ) : ?>
 									<button
 										type="button"

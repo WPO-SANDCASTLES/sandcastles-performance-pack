@@ -92,11 +92,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
 				const actionsWrap = card.querySelector('.spp-card-actions');
 				if (actionsWrap) {
-					actionsWrap.innerHTML = `
-						<a href="${result.data.settings_url}" class="button button-secondary spp-btn-configure">
-							${config.i18n.configure}
-						</a>
-					`;
+					if (result.data.settings_url) {
+						actionsWrap.innerHTML = `
+							<a href="${result.data.settings_url}" class="button button-secondary spp-btn-configure">
+								${config.i18n.configure}
+							</a>
+						`;
+					} else {
+						actionsWrap.innerHTML = `
+							<span class="spp-zero-config">
+								<span class="dashicons dashicons-yes"></span>
+								${config.i18n.zeroConfig}
+							</span>
+						`;
+					}
 				}
 
 				refreshSummary();

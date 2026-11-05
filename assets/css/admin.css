@@ -287,6 +287,24 @@
 	font-size: 12px !important;
 }
 
+.spp-zero-config {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 500;
+	color: #50575e;
+	line-height: 28px;
+}
+
+.spp-zero-config .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 16px;
+	color: #008a20;
+}
+
 .spp-action-btn:disabled,
 .spp-bulk-btn:disabled {
 	opacity: 0.6;

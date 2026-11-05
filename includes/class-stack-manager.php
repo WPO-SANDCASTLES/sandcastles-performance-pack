@@ -56,7 +56,7 @@ class Sandcastles_Performance_Pack_Stack_Manager {
 				'name'         => __( 'Disable XML-RPC', 'sandcastles-performance-pack' ),
 				'category'     => __( 'API Hardening', 'sandcastles-performance-pack' ),
 				'description'  => __( 'Eliminates legacy XML-RPC brute-force amplification vectors and unwanted pingback traffic.', 'sandcastles-performance-pack' ),
-				'settings_url' => admin_url( 'options-general.php' ),
+				'settings_url' => '',
 				'wp_org_url'   => 'https://wordpress.org/plugins/disable-xml-rpc/',
 			],
 			'cloudflare'                 => [
@@ -74,7 +74,7 @@ class Sandcastles_Performance_Pack_Stack_Manager {
 				'name'         => __( 'Simple Cloudflare Turnstile', 'sandcastles-performance-pack' ),
 				'category'     => __( 'Bot Protection', 'sandcastles-performance-pack' ),
 				'description'  => __( 'Frictionless, privacy-respecting CAPTCHA alternative protecting forms without tracking cookies or layout shifts.', 'sandcastles-performance-pack' ),
-				'settings_url' => admin_url( 'options-general.php?page=simple-cloudflare-turnstile' ),
+				'settings_url' => admin_url( 'options-general.php?page=cfturnstile' ),
 				'wp_org_url'   => 'https://wordpress.org/plugins/simple-cloudflare-turnstile/',
 			],
 		];
