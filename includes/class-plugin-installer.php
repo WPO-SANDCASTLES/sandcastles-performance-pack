@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Installer & AJAX Handlers for WPO Performance Pack.
+ * Plugin Installer & AJAX Handlers for Sandcastles Performance Pack.
  *
- * @package WPO_Performance_Pack
+ * @package Sandcastles_Performance_Pack
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -10,23 +10,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Class WPO_Performance_Pack_Plugin_Installer
+ * Class Sandcastles_Performance_Pack_Plugin_Installer
  */
-class WPO_Performance_Pack_Plugin_Installer {
+class Sandcastles_Performance_Pack_Plugin_Installer {
 
 	/**
 	 * Stack manager instance.
 	 *
-	 * @var WPO_Performance_Pack_Stack_Manager
+	 * @var Sandcastles_Performance_Pack_Stack_Manager
 	 */
 	private $stack_manager;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param WPO_Performance_Pack_Stack_Manager $stack_manager
+	 * @param Sandcastles_Performance_Pack_Stack_Manager $stack_manager
 	 */
-	public function __construct( WPO_Performance_Pack_Stack_Manager $stack_manager ) {
+	public function __construct( Sandcastles_Performance_Pack_Stack_Manager $stack_manager ) {
 		$this->stack_manager = $stack_manager;
 	}
 
@@ -34,19 +34,19 @@ class WPO_Performance_Pack_Plugin_Installer {
 	 * Register AJAX hooks.
 	 */
 	public function init() {
-		add_action( 'wp_ajax_wpo_install_plugin', [ $this, 'ajax_install_plugin' ] );
-		add_action( 'wp_ajax_wpo_activate_plugin', [ $this, 'ajax_activate_plugin' ] );
+		add_action( 'wp_ajax_spp_install_plugin', [ $this, 'ajax_install_plugin' ] );
+		add_action( 'wp_ajax_spp_activate_plugin', [ $this, 'ajax_activate_plugin' ] );
 	}
 
 	/**
 	 * Handle AJAX request to install and activate a plugin from WordPress.org.
 	 */
 	public function ajax_install_plugin() {
-		check_ajax_referer( 'wpo_performance_pack_nonce', 'nonce' );
+		check_ajax_referer( 'sandcastles_performance_pack_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
 			wp_send_json_error(
-				[ 'message' => __( 'Insufficient permissions to install plugins.', 'wpo-performance-pack' ) ],
+				[ 'message' => __( 'Insufficient permissions to install plugins.', 'sandcastles-performance-pack' ) ],
 				403
 			);
 		}
@@ -56,7 +56,7 @@ class WPO_Performance_Pack_Plugin_Installer {
 
 		if ( ! $plugin ) {
 			wp_send_json_error(
-				[ 'message' => __( 'Plugin not found in allowed stack.', 'wpo-performance-pack' ) ],
+				[ 'message' => __( 'Plugin not found in allowed stack.', 'sandcastles-performance-pack' ) ],
 				400
 			);
 		}
@@ -101,7 +101,7 @@ class WPO_Performance_Pack_Plugin_Installer {
 		}
 
 		if ( false === $result ) {
-			wp_send_json_error( [ 'message' => __( 'Installation failed. Check filesystem permissions.', 'wpo-performance-pack' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Installation failed. Check filesystem permissions.', 'sandcastles-performance-pack' ) ] );
 		}
 
 		// Activate immediately upon successful installation.
@@ -115,7 +115,7 @@ class WPO_Performance_Pack_Plugin_Installer {
 			[
 				'message'      => sprintf(
 					/* translators: %s: Plugin name */
-					__( '%s successfully installed and activated.', 'wpo-performance-pack' ),
+					__( '%s successfully installed and activated.', 'sandcastles-performance-pack' ),
 					$plugin['name']
 				),
 				'settings_url' => $plugin['settings_url'],
@@ -127,11 +127,11 @@ class WPO_Performance_Pack_Plugin_Installer {
 	 * Handle AJAX request to activate an already installed plugin.
 	 */
 	public function ajax_activate_plugin() {
-		check_ajax_referer( 'wpo_performance_pack_nonce', 'nonce' );
+		check_ajax_referer( 'sandcastles_performance_pack_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			wp_send_json_error(
-				[ 'message' => __( 'Insufficient permissions to activate plugins.', 'wpo-performance-pack' ) ],
+				[ 'message' => __( 'Insufficient permissions to activate plugins.', 'sandcastles-performance-pack' ) ],
 				403
 			);
 		}
@@ -141,7 +141,7 @@ class WPO_Performance_Pack_Plugin_Installer {
 
 		if ( ! $plugin ) {
 			wp_send_json_error(
-				[ 'message' => __( 'Plugin not found in allowed stack.', 'wpo-performance-pack' ) ],
+				[ 'message' => __( 'Plugin not found in allowed stack.', 'sandcastles-performance-pack' ) ],
 				400
 			);
 		}
@@ -157,7 +157,7 @@ class WPO_Performance_Pack_Plugin_Installer {
 			[
 				'message'      => sprintf(
 					/* translators: %s: Plugin name */
-					__( '%s successfully activated.', 'wpo-performance-pack' ),
+					__( '%s successfully activated.', 'sandcastles-performance-pack' ),
 					$plugin['name']
 				),
 				'settings_url' => $plugin['settings_url'],

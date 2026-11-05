@@ -1,13 +1,13 @@
 /**
- * WPO Performance Pack - Admin JavaScript
+ * Sandcastles Performance Pack - Admin JavaScript
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-	const config = window.wpoPerformancePack || {};
-	const noticeContainer = document.getElementById('wpo-notices');
-	const progressBar = document.getElementById('wpo-progress-bar');
-	const summaryCounter = document.getElementById('wpo-summary-counter');
-	const bulkBtn = document.getElementById('wpo-bulk-install');
+	const config = window.sppConfig || {};
+	const noticeContainer = document.getElementById('spp-notices');
+	const progressBar = document.getElementById('spp-progress-bar');
+	const summaryCounter = document.getElementById('spp-summary-counter');
+	const bulkBtn = document.getElementById('spp-bulk-install');
 
 	/**
 	 * Display an inline administrative notice.
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	function showNotice(message, type = 'success') {
 		if (!noticeContainer) return;
 		const notice = document.createElement('div');
-		notice.className = `wpo-notice wpo-notice-${type}`;
+		notice.className = `spp-notice spp-notice-${type}`;
 		notice.innerHTML = `<span class="dashicons dashicons-${type === 'success' ? 'yes' : 'warning'}"></span> ${message}`;
 		noticeContainer.appendChild(notice);
 
@@ -30,9 +30,9 @@ document.addEventListener('DOMContentLoaded', function () {
 	 * Update the top progress bar and summary counter.
 	 */
 	function refreshSummary() {
-		const total = document.querySelectorAll('.wpo-card').length;
-		const active = document.querySelectorAll('.wpo-card-active').length;
-		const missing = document.querySelectorAll('.wpo-card-missing').length;
+		const total = document.querySelectorAll('.spp-card').length;
+		const active = document.querySelectorAll('.spp-card-active').length;
+		const missing = document.querySelectorAll('.spp-card-missing').length;
 
 		if (summaryCounter) {
 			summaryCounter.textContent = `${active} of ${total} recommended components active`;
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	async function runPluginAction(button) {
 		const actionType = button.getAttribute('data-action');
 		const slug = button.getAttribute('data-slug');
-		const card = document.getElementById(`wpo-card-${slug}`);
+		const card = document.getElementById(`spp-card-${slug}`);
 		if (!slug || !card) return false;
 
 		const originalText = button.textContent;
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		button.textContent = actionType === 'install' ? config.i18n.installing : config.i18n.activating;
 
 		const formData = new FormData();
-		formData.append('action', actionType === 'install' ? 'wpo_install_plugin' : 'wpo_activate_plugin');
+		formData.append('action', actionType === 'install' ? 'spp_install_plugin' : 'spp_activate_plugin');
 		formData.append('slug', slug);
 		formData.append('nonce', config.nonce);
 
@@ -78,22 +78,22 @@ document.addEventListener('DOMContentLoaded', function () {
 				showNotice(result.data.message, 'success');
 
 				// Update Card UI to Active State
-				card.className = card.className.replace(/wpo-card-(missing|inactive)/, 'wpo-card-active');
+				card.className = card.className.replace(/spp-card-(missing|inactive)/, 'spp-card-active');
 
-				const badgeWrap = card.querySelector('.wpo-card-badge-wrap');
+				const badgeWrap = card.querySelector('.spp-card-badge-wrap');
 				if (badgeWrap) {
 					badgeWrap.innerHTML = `
-						<span class="wpo-status-badge wpo-status-active">
+						<span class="spp-status-badge spp-status-active">
 							<span class="dashicons dashicons-yes-alt"></span>
 							${config.i18n.active}
 						</span>
 					`;
 				}
 
-				const actionsWrap = card.querySelector('.wpo-card-actions');
+				const actionsWrap = card.querySelector('.spp-card-actions');
 				if (actionsWrap) {
 					actionsWrap.innerHTML = `
-						<a href="${result.data.settings_url}" class="button button-secondary wpo-btn-configure">
+						<a href="${result.data.settings_url}" class="button button-secondary spp-btn-configure">
 							${config.i18n.configure}
 						</a>
 					`;
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	// Delegate single action buttons
 	document.addEventListener('click', function (e) {
-		const target = e.target.closest('.wpo-action-btn');
+		const target = e.target.closest('.spp-action-btn');
 		if (target) {
 			e.preventDefault();
 			runPluginAction(target);
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			const originalBulkText = bulkBtn.innerHTML;
 			bulkBtn.innerHTML = `<span class="dashicons dashicons-update spin"></span> ${config.i18n.bulkInstalling}`;
 
-			const missingButtons = document.querySelectorAll('.wpo-card-missing .wpo-action-btn');
+			const missingButtons = document.querySelectorAll('.spp-card-missing .spp-action-btn');
 			for (const btn of missingButtons) {
 				await runPluginAction(btn);
 			}
