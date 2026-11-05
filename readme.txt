@@ -1,15 +1,15 @@
 === WPO Performance Pack ===
 Contributors: alexseif
 Donate link: https://wordpressoptimize.com
-Tags: performance, speed, cache, redis, core web vitals, turnstile, cloudflare, optimization
+Tags: performance, cache, redis, speed, security
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The essential WordPress performance and security stack enforcer. Audits and installs Cache Enabler, Redis Object Cache, Cloudflare, Turnstile, and bloat reduction plugins.
+Audit and install the 6-layer WordPress performance stack: Cache Enabler, Redis Object Cache, Cloudflare, Turnstile, and security hardeners.
 
 == Description ==
 

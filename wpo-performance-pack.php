@@ -33,12 +33,6 @@ require_once WPO_PERFORMANCE_PACK_PATH . 'includes/class-admin-dashboard.php';
  * Initialize WPO Performance Pack when plugins are loaded.
  */
 function wpo_performance_pack_init() {
-	load_plugin_textdomain(
-		'wpo-performance-pack',
-		false,
-		dirname( plugin_basename( __FILE__ ) ) . '/languages'
-	);
-
 	if ( is_admin() ) {
 		$stack_manager = new WPO_Performance_Pack_Stack_Manager();
 		$installer     = new WPO_Performance_Pack_Plugin_Installer( $stack_manager );
