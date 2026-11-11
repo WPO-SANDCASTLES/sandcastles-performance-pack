@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name:       Sandcastles Performance Pack
- * Plugin URI:        https://wordpressoptimize.com
  * Description:       Audit and install the 6-layer WordPress performance stack: Cache Enabler, Redis Object Cache, Cloudflare, Turnstile, and security hardeners.
  * Version:           1.0.0
  * Requires at least: 6.0
